@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f4ef;
+      padding: 20px;
+    }
+    h1 { color: #5c4033; }
+    #order {
+      font-size: 1.4em;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 400px;
+      border: 2px solid #d4a574;
+    }
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .item {
+      background: white;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      padding: 15px;
+      width: 120px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .item:hover { transform: scale(1.05); border-color: #d4a574; }
+    .item img { width: 80px; height: 80px; object-fit: contain; }
+    #message {
+      margin-top: 25px;
+      font-size: 1.3em;
+      min-height: 40px;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Café Game</h1>
+  <p>Listen to the customer and choose the correct item.</p>
+
+  <div id="order">Customer says: “I want a red apple.”</div>
+
+  <div class="items" id="items"></div>
+  <div id="message"></div>
+
+  <script>
+    const items = [
+      { name: "red apple", emoji: "🍎" },
+      { name: "banana", emoji: "🍌" },
+      { name: "coffee", emoji: "☕" },
+      { name: "croissant", emoji: "🥐" },
+      { name: "orange juice", emoji: "🧃" },
+      { name: "sandwich", emoji: "🥪" }
+    ];
+
+    let currentOrder = "red apple";
+
+    function startGame() {
+      const container = document.getElementById("items");
+      container.innerHTML = "";
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `<div style="font-size: 40px;">${item.emoji}</div><div>${item.name}</div>`;
+        div.onclick = () => checkAnswer(item.name);
+        container.appendChild(div);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const message = document.getElementById("message");
+      if (selected === currentOrder) {
+        message.innerHTML = `<span class="correct">Correct! Great job!</span>`;
+        setTimeout(nextOrder, 1500);
+      } else {
+        message.innerHTML = `<span class="wrong">Try again!</span>`;
+      }
+    }
+
+    function nextOrder() {
+      const possible = items.map(i => i.name);
+      currentOrder = possible[Math.floor(Math.random() * possible.length)];
+      document.getElementById("order").textContent = `Customer says: “I want a ${currentOrder}.”`;
+      document.getElementById("message").innerHTML = "";
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
